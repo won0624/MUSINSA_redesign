@@ -1,518 +1,226 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MUSINSA</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSINSA — 리디자인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Archivo:wdth,wght@100,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEDEF;--ink:#000;--mute:#6b6e76;--line:#c9cbd0;--card:#fff;--acc:#2438ff;--acc-ink:#fff;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#f2f3f5;--mute:#8d9099;--line:#26282d;--card:#121316;--acc:#5b6bff}}
+:root[data-theme="dark"]{--bg:#000;--ink:#f2f3f5;--mute:#8d9099;--line:#26282d;--card:#121316;--acc:#5b6bff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{padding:0 80px;max-width:1920px;margin:0 auto}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* header */
+header{position:sticky;top:0;z-index:20;height:80px;display:flex;align-items:center;gap:56px;padding:0 80px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);animation:drop .7s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes drop{to{transform:none}}
+.logo{font:800 30px/1 "Archivo",sans-serif;font-stretch:125%;letter-spacing:-.02em}
+nav{display:flex;gap:36px;font-weight:500;font-size:17px;position:relative}
+nav a{color:var(--mute);text-decoration:none;padding:8px 0;transition:color .25s}
+nav a:hover,nav a.on{color:var(--ink)}
+.sp{flex:1}
+.search{display:flex;align-items:center;height:46px;width:46px;border-radius:23px;border:1px solid var(--line);overflow:hidden;transition:width .55s cubic-bezier(.7,0,.2,1),border-color .3s}
+.search.open{width:420px;border-color:var(--ink)}
+.search button{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.search input{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:0;opacity:0;transition:opacity .3s}
+.search.open input{opacity:1;transition-delay:.25s}
+.icons{display:flex;gap:6px;font-size:15px;font-weight:500}
+.icons button{padding:10px 14px;border-radius:23px;transition:background .25s}
+.icons button:hover{background:var(--line)}
+.bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:12px}
+.bag b.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{40%{transform:scale(1.7)}}
 
-    body {
-      font-family: Arial, "Noto Sans KR", sans-serif;
-      color: #222;
-      background: #fff;
-    }
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 760px;gap:80px;height:calc(100vh - 80px);min-height:760px;max-height:1000px;align-items:center}
+.hl{font-weight:900;font-size:clamp(96px,8.9vw,172px);line-height:1.02;letter-spacing:-.06em}
+.hl .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hl .ln span{display:block;transform:translateY(110%);animation:rise 1.15s cubic-bezier(.16,1,.3,1) forwards}
+.hl .ln:nth-child(2) span{animation-delay:.14s}
+.hl .ln:nth-child(3) span{animation-delay:.28s}
+@keyframes rise{to{transform:none}}
+.hl i{font-style:normal;color:var(--acc)}
+.sub{margin-top:44px;display:flex;align-items:center;gap:40px;opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.sub p{max-width:400px;color:var(--mute);font-size:19px;line-height:1.6}
+.cta{position:relative;overflow:hidden;height:68px;padding:0 40px;border-radius:34px;background:var(--ink);color:var(--bg);font-weight:700;font-size:18px;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.cta:hover::before{transform:none}
+.cta:hover{color:var(--acc-ink)}
+.live{margin-top:56px;display:flex;gap:10px;align-items:center;color:var(--mute);font-size:16px;opacity:0;animation:fade 1s 1.2s forwards}
+.live em{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:beat 1.6s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 9px transparent;opacity:.5}0%{box-shadow:0 0 0 0 var(--acc)}}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+.stage{position:relative;height:min(760px,78vh);border-radius:28px;overflow:hidden;background:var(--card);opacity:0;transform:scale(.97);animation:stg 1.1s .35s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes stg{to{opacity:1;transform:none}}
+.slide{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+.slide.on{clip-path:inset(0)}
+.slide.out{clip-path:inset(0 100% 0 0)}
+.slide .rk{position:absolute;left:36px;top:-4px;font:800 380px/1 "Archivo",sans-serif;font-stretch:125%;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.14)}
+.slide svg{position:absolute;left:50%;top:48%;width:58%;transform:translate(-50%,-50%) scale(.88) rotate(-4deg);transition:transform 1.6s cubic-bezier(.16,1,.3,1) .2s;filter:drop-shadow(0 40px 36px rgba(0,0,0,.22))}
+.slide.on svg{transform:translate(-50%,-50%) scale(1) rotate(0)}
+.slide .info{position:absolute;left:36px;right:36px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;color:#000}
+.info small{display:block;font-size:15px;opacity:.65;margin-bottom:6px}
+.info strong{font-size:28px;letter-spacing:-.03em}
+.info span{font:800 30px "Archivo",sans-serif;font-stretch:112%}
+.ctrl{position:absolute;right:32px;top:32px;z-index:3;display:flex;gap:8px}
+.ctrl button{width:52px;height:52px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;transition:transform .3s,background .3s}
+.ctrl button:hover{transform:scale(1.1);background:var(--acc)}
+.bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(0,0,0,.12);z-index:3}
+.bar i{display:block;height:100%;width:0;background:#000}
 
-    /* 상단 공지 */
-    .top-banner {
-      background: #222;
-      color: #fff;
-      text-align: center;
-      padding: 10px;
-      font-size: 12px;
-    }
+/* sections */
+.rank{padding:120px 0 40px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.rhead h2{font-size:84px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.tabs{position:relative;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:32px}
+.tabs button{position:relative;z-index:1;height:50px;padding:0 26px;border-radius:25px;font-weight:500;font-size:17px;color:var(--mute);transition:color .4s}
+.tabs button.on{color:var(--bg)}
+.pill{position:absolute;z-index:0;top:6px;left:0;height:50px;border-radius:25px;background:var(--ink);transition:transform .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.card{opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.ph{position:relative;aspect-ratio:4/4.6;border-radius:20px;overflow:hidden}
+.ph svg{position:absolute;inset:14% 18%;width:64%;height:72%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.card:hover .ph svg{transform:scale(1.1) translateY(-2%)}
+.no{position:absolute;left:18px;top:14px;font:800 44px "Archivo",sans-serif;font-stretch:125%;color:#000;letter-spacing:-.04em}
+.tag{position:absolute;left:18px;bottom:18px;padding:7px 14px;border-radius:16px;background:#000;color:#fff;font-size:14px;font-weight:700;transform:translateY(160%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.card:hover .tag{transform:none}
+.heart{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;transition:transform .3s}
+.heart:hover{transform:scale(1.12)}
+.heart svg{position:static;width:22px;height:22px;transform:none!important;fill:none;stroke:#000;stroke-width:2;transition:fill .3s}
+.heart.on svg{fill:#e5173f;stroke:#e5173f;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.meta{padding:18px 4px 0}
+.meta small{color:var(--mute);font-size:15px}
+.meta h3{font-weight:500;font-size:19px;margin:5px 0 10px;letter-spacing:-.02em}
+.price{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:20px}
+.price b{color:var(--acc);font-size:18px}
+.price s{color:var(--mute);font-weight:400;font-size:15px}
 
-    /* 헤더 */
-    header {
-      border-bottom: 1px solid #ddd;
-    }
+.mq{margin-top:120px;padding:44px 0;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;gap:72px;animation:mq 42s linear infinite;padding-right:72px}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:800 96px/1 "Archivo",sans-serif;font-stretch:125%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .3s}
+.mq span:hover{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{padding:64px 80px 80px;color:var(--mute);font-size:15px;display:flex;justify-content:space-between}
 
-    .header-inner {
-      max-width: 1400px;
-      margin: auto;
-      padding: 25px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .logo {
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .search-box {
-      width: 35%;
-      padding: 12px 15px;
-      border: 1px solid #ccc;
-      font-size: 13px;
-    }
-
-    .header-icons {
-      display: flex;
-      gap: 20px;
-      font-size: 13px;
-    }
-
-    /* 내비게이션 */
-    nav {
-      max-width: 1400px;
-      margin: auto;
-      padding: 15px 40px;
-      display: flex;
-      gap: 30px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    /* 공통 레이아웃 */
-    main {
-      max-width: 1400px;
-      margin: auto;
-      padding: 30px 40px;
-    }
-
-    .section {
-      margin-bottom: 65px;
-    }
-
-    .section-title {
-      font-size: 23px;
-      margin-bottom: 22px;
-      font-weight: bold;
-    }
-
-    /* 메인 비주얼 */
-    .hero {
-      height: 420px;
-      background: #e5e5e5;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .hero-label {
-      font-size: 12px;
-      color: #777;
-      margin-bottom: 15px;
-    }
-
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 25px;
-    }
-
-    .hero button {
-      background: #222;
-      color: #fff;
-      border: none;
-      padding: 13px 30px;
-      cursor: pointer;
-    }
-
-    /* 배너 인디케이터 */
-    .slider-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ccc;
-    }
-
-    .dot.active {
-      background: #222;
-    }
-
-    /* 카테고리 */
-    .category-list {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 20px;
-    }
-
-    .category-item {
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .category-image {
-      height: 110px;
-      background: #e8e8e8;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #999;
-      font-size: 12px;
-    }
-
-    /* 상품 그리드 */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 25px 18px;
-    }
-
-    .product-image {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #e8e8e8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #999;
-      font-size: 12px;
-      margin-bottom: 13px;
-    }
-
-    .product-brand {
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 7px;
-    }
-
-    .product-name {
-      font-size: 13px;
-      color: #666;
-      margin-bottom: 10px;
-    }
-
-    .product-price {
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .discount {
-      color: #d44;
-      margin-right: 6px;
-    }
-
-    /* 중간 프로모션 배너 */
-    .promotion {
-      background: #ededed;
-      min-height: 220px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .promotion h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .promotion p {
-      color: #777;
-      font-size: 13px;
-    }
-
-    /* 푸터 */
-    footer {
-      background: #222;
-      color: #ddd;
-      padding: 45px 40px;
-      font-size: 12px;
-      line-height: 2;
-    }
-
-    .footer-inner {
-      max-width: 1320px;
-      margin: auto;
-    }
-
-    .footer-logo {
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    /* 반응형 */
-    @media (max-width: 768px) {
-      .header-inner {
-        padding: 20px;
-        flex-wrap: wrap;
-      }
-
-      .search-box {
-        order: 3;
-        width: 100%;
-      }
-
-      .header-icons {
-        gap: 10px;
-      }
-
-      nav {
-        padding: 15px 20px;
-        gap: 20px;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-
-      main {
-        padding: 20px;
-      }
-
-      .hero {
-        height: 300px;
-      }
-
-      .hero h1 {
-        font-size: 28px;
-      }
-
-      .category-list {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-      }
-
-      .category-image {
-        height: 85px;
-      }
-
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px 12px;
-      }
-
-      .section {
-        margin-bottom: 45px;
-      }
-
-      .section-title {
-        font-size: 20px;
-      }
-
-      .promotion h2 {
-        font-size: 23px;
-      }
-    }
-  </style>
+@media (max-width:1200px){
+ .wrap,header,footer{padding-left:24px;padding-right:24px}
+ header{gap:20px}nav,.icons button:not(.bag){display:none}
+ .hero{grid-template-columns:1fr;height:auto;padding:48px 0;gap:48px}
+ .hl{font-size:22vw}.stage{height:560px}.slide .rk{font-size:260px}
+ .rhead{flex-direction:column;align-items:flex-start;gap:24px}.rhead h2{font-size:56px}
+ .tabs{max-width:100%;overflow-x:auto}.grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+ .sub{flex-direction:column;align-items:flex-start}.mq span{font-size:56px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
+<header>
+ <div class="logo">MUSINSA</div>
+ <nav id="nav"><a class="on" href="#r">랭킹</a><a href="#b">브랜드</a><a href="#r">발매</a><a href="#r">세일</a><a href="#r">스냅</a></nav>
+ <div class="sp"></div>
+ <div class="search" id="search"><button id="sbtn" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><input id="sin" placeholder="브랜드, 상품, 스타일 검색" aria-label="검색어"></div>
+ <div class="icons"><button>로그인</button><button>좋아요</button><button class="bag">장바구니<b id="bagn">0</b></button></div>
+</header>
 
-  <!-- 상단 공지 -->
-  <div class="top-banner">
-    NEW SEASON COLLECTION · 신규 회원 혜택 확인하기
-  </div>
+<main>
+<section class="wrap hero">
+ <div>
+  <h1 class="hl"><span class="ln"><span>오늘 서울이</span></span><span class="ln"><span>가장 많이</span></span><span class="ln"><span><i>입은</i> 옷</span></span></h1>
+  <div class="sub"><p>지금 가장 많이 팔리는 상품을 실시간 랭킹으로 확인하세요.</p><button class="cta">랭킹 보러 가기</button></div>
+  <div class="live"><em></em><span>지금 <b id="viewers">12,480</b>명이 보고 있어요</span></div>
+ </div>
+ <div class="stage" id="stage" aria-roledescription="carousel">
+  <div class="ctrl"><button id="prev" aria-label="이전"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="다음"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="bar"><i id="prog"></i></div>
+ </div>
+</section>
 
-  <!-- 헤더 -->
-  <header>
-    <div class="header-inner">
-      <a href="#" class="logo">SHOP.</a>
+<section class="wrap rank" id="r">
+ <div class="rhead"><h2>실시간 랭킹</h2><div class="tabs" id="tabs"><div class="pill" id="pill"></div></div></div>
+ <div class="grid" id="grid"></div>
+</section>
 
-      <input
-        type="text"
-        class="search-box"
-        placeholder="찾으시는 상품을 검색해보세요."
-      >
+<div class="mq" id="b" aria-hidden="true"><div id="mq"></div></div>
+</main>
+<footer><span>MUSINSA 리디자인 콘셉트 · 1920×1080 기준</span><span>© 2026</span></footer>
 
-      <div class="header-icons">
-        <a href="#">로그인</a>
-        <a href="#">마이페이지</a>
-        <a href="#">장바구니</a>
-      </div>
-    </div>
+<script>
+const G={
+ tee:'<path d="M60 20 90 30Q100 44 110 30L140 20 188 56 166 88 146 74V204H54V74L34 88 12 56Z"/>',
+ jacket:'<path d="M62 14 88 24Q100 36 112 24L138 14 190 52 176 150 152 144 150 206H50L48 144 24 150 10 52Z"/><path d="M100 36V206" stroke="rgba(0,0,0,.35)" stroke-width="3" fill="none"/>',
+ pants:'<path d="M54 8H146L158 212H110L100 92 90 212H42Z"/>',
+ shoe:'<path d="M10 120Q10 80 40 78L70 76Q82 100 108 100H150Q190 104 192 140V150H10Z"/><path d="M10 150H192V162H10Z" fill="rgba(0,0,0,.4)"/>',
+ cap:'<path d="M30 130Q30 50 100 48Q170 50 170 130Z"/><path d="M20 130H190Q196 144 170 146H50Q22 146 20 130Z" fill="rgba(0,0,0,.3)"/>'
+};
+const svg=(k,c)=>`<svg viewBox="0 0 200 220" fill="${c}">${G[k]}</svg>`;
+const P=[
+ {n:'오버사이즈 헤비 코튼 티셔츠',b:'STUDIO HALE',c:'상의',k:'tee',f:'#f4f4f0',bg:'#d6ff3d',p:39000,o:51},
+ {n:'릴렉스드 와이드 데님 팬츠',b:'모어플레인',c:'하의',k:'pants',f:'#3b4a7a',bg:'#ffb8a3',p:59000,o:38},
+ {n:'워크웨어 코치 재킷',b:'NORTHLINE',c:'아우터',k:'jacket',f:'#1b1c20',bg:'#bcd4ff',p:128000,o:30},
+ {n:'클래식 로우 러닝 스니커즈',b:'DRIFT 83',c:'신발',k:'shoe',f:'#f6f6f6',bg:'#ff7a45',p:89000,o:22},
+ {n:'워싱 볼캡',b:'오브제 서울',c:'액세서리',k:'cap',f:'#6b7f5a',bg:'#e7d9ff',p:29000,o:25},
+ {n:'박시 스트라이프 셔츠',b:'아틀리에 곶',c:'상의',k:'tee',f:'#8aa3d6',bg:'#f2f2f2',p:46000,o:44},
+ {n:'테이퍼드 카고 팬츠',b:'NORTHLINE',c:'하의',k:'pants',f:'#5d5a48',bg:'#a8f0d0',p:72000,o:35},
+ {n:'숏 패딩 점퍼',b:'STUDIO HALE',c:'아우터',k:'jacket',f:'#c9462f',bg:'#ffe36b',p:149000,o:40}
+];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const sale=p=>Math.round(p.p/(1-p.o/100)/1000)*1000;
 
-    <!-- 메뉴 -->
-    <nav>
-      <a href="#">전체 카테고리</a>
-      <a href="#">신상품</a>
-      <a href="#">베스트</a>
-      <a href="#">여성</a>
-      <a href="#">남성</a>
-      <a href="#">라이프</a>
-      <a href="#">세일</a>
-      <a href="#">기획전</a>
-    </nav>
-  </header>
+/* hero slider */
+const stage=document.getElementById('stage'),prog=document.getElementById('prog');
+const hs=P.slice(0,3);let cur=0,timer;const DUR=5200;
+hs.forEach((p,i)=>{const s=document.createElement('div');s.className='slide'+(i?'':' on');s.style.background=p.bg;s.innerHTML=`<div class="rk">${i+1}</div>${svg(p.k,p.f)}<div class="info"><div><small>${p.b}</small><strong>${p.n}</strong></div><span>${won(p.p)}</span></div>`;stage.insertBefore(s,stage.firstChild)});
+const slides=[...stage.querySelectorAll('.slide')].reverse();
+function go(n){const a=slides[cur],b=slides[n=(n+hs.length)%hs.length];if(a===b)return;slides.forEach(s=>s.classList.remove('out'));a.classList.remove('on');a.classList.add('out');b.classList.add('on');cur=n;run()}
+function run(){clearTimeout(timer);prog.style.transition='none';prog.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{prog.style.transition=`width ${DUR}ms linear`;prog.style.width='100%'}));timer=setTimeout(()=>go(cur+1),DUR)}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+run();
 
-  <main>
+/* viewers ticker */
+const vw=document.getElementById('viewers');let v=12480;
+setInterval(()=>{v+=Math.round((Math.random()-.42)*40);vw.textContent=v.toLocaleString('ko-KR')},1800);
 
-    <!-- 메인 비주얼 -->
-    <section class="section">
-      <div class="hero">
-        <div class="hero-label">MAIN VISUAL AREA</div>
-        <h1>NEW SEASON</h1>
-        <p>새로운 계절을 위한 새로운 스타일</p>
-        <button>컬렉션 둘러보기</button>
-      </div>
+/* search */
+const sr=document.getElementById('search'),sin=document.getElementById('sin');
+document.getElementById('sbtn').onclick=()=>{sr.classList.toggle('open');if(sr.classList.contains('open'))setTimeout(()=>sin.focus(),300)};
+sin.onblur=()=>{if(!sin.value)sr.classList.remove('open')};
 
-      <div class="slider-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
-    </section>
+/* ranking */
+const cats=['전체','상의','하의','아우터','신발','액세서리'];
+const tabs=document.getElementById('tabs'),pill=document.getElementById('pill'),grid=document.getElementById('grid'),bag=document.getElementById('bagn');
+cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.classList.add('on');b.onclick=()=>pick(b,c);tabs.appendChild(b)});
+function movePill(b){pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`}
+function pick(b,c){tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));movePill(b);render(c)}
+function render(c){
+ const list=P.filter(p=>c==='전체'||p.c===c);
+ grid.innerHTML=list.map((p,i)=>`<article class="card" style="--i:${i}"><div class="ph" style="background:${p.bg}"><span class="no">${i+1}</span>${svg(p.k,p.f)}<button class="heart" aria-label="좋아요"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></svg></button><button class="tag" data-add>장바구니 담기</button></div><div class="meta"><small>${p.b}</small><h3>${p.n}</h3><div class="price"><b>${p.o}%</b>${won(p.p)}<s>${won(sale(p))}</s></div></div></article>`).join('');
+}
+grid.addEventListener('click',e=>{
+ const h=e.target.closest('.heart');if(h)h.classList.toggle('on');
+ if(e.target.closest('[data-add]')){bag.textContent=+bag.textContent+1;bag.classList.remove('pop');void bag.offsetWidth;bag.classList.add('pop')}
+});
+render('전체');
+addEventListener('load',()=>movePill(tabs.querySelector('.on')));
+document.fonts&&document.fonts.ready.then(()=>movePill(tabs.querySelector('.on')));
+addEventListener('resize',()=>movePill(tabs.querySelector('.on')));
 
-    <!-- 카테고리 -->
-    <section class="section">
-      <h2 class="section-title">CATEGORY</h2>
-
-      <div class="category-list">
-        <div class="category-item">
-          <div class="category-image">IMAGE 01</div>
-          <p>아우터</p>
-        </div>
-
-        <div class="category-item">
-          <div class="category-image">IMAGE 02</div>
-          <p>상의</p>
-        </div>
-
-        <div class="category-item">
-          <div class="category-image">IMAGE 03</div>
-          <p>하의</p>
-        </div>
-
-        <div class="category-item">
-          <div class="category-image">IMAGE 04</div>
-          <p>신발</p>
-        </div>
-
-        <div class="category-item">
-          <div class="category-image">IMAGE 05</div>
-          <p>가방</p>
-        </div>
-
-        <div class="category-item">
-          <div class="category-image">IMAGE 06</div>
-          <p>액세서리</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 베스트 상품 -->
-    <section class="section">
-      <h2 class="section-title">BEST SELLER</h2>
-
-      <div class="product-grid">
-        <div class="product">
-          <div class="product-image">PRODUCT 01</div>
-          <p class="product-brand">BRAND A</p>
-          <p class="product-name">베이직 오버핏 티셔츠</p>
-          <p class="product-price">
-            <span class="discount">20%</span>39,000원
-          </p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 02</div>
-          <p class="product-brand">BRAND B</p>
-          <p class="product-name">데일리 와이드 팬츠</p>
-          <p class="product-price">
-            <span class="discount">15%</span>59,000원
-          </p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 03</div>
-          <p class="product-brand">BRAND C</p>
-          <p class="product-name">클래식 집업 재킷</p>
-          <p class="product-price">
-            <span class="discount">10%</span>89,000원
-          </p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 04</div>
-          <p class="product-brand">BRAND D</p>
-          <p class="product-name">미니멀 숄더백</p>
-          <p class="product-price">
-            <span class="discount">25%</span>45,000원
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 프로모션 -->
-    <section class="section">
-      <div class="promotion">
-        <div>
-          <p>SEASON SPECIAL EVENT</p>
-          <h2>특별한 시즌 프로모션</h2>
-          <p>지금만 만날 수 있는 다양한 혜택을 확인하세요.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 신상품 -->
-    <section class="section">
-      <h2 class="section-title">NEW ARRIVALS</h2>
-
-      <div class="product-grid">
-        <div class="product">
-          <div class="product-image">PRODUCT 05</div>
-          <p class="product-brand">BRAND E</p>
-          <p class="product-name">신상품 아이템 A</p>
-          <p class="product-price">49,000원</p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 06</div>
-          <p class="product-brand">BRAND F</p>
-          <p class="product-name">신상품 아이템 B</p>
-          <p class="product-price">69,000원</p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 07</div>
-          <p class="product-brand">BRAND G</p>
-          <p class="product-name">신상품 아이템 C</p>
-          <p class="product-price">79,000원</p>
-        </div>
-
-        <div class="product">
-          <div class="product-image">PRODUCT 08</div>
-          <p class="product-brand">BRAND H</p>
-          <p class="product-name">신상품 아이템 D</p>
-          <p class="product-price">35,000원</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 푸터 -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">SHOP.</div>
-      <p>회사소개 | 이용약관 | 개인정보처리방침 | 고객센터</p>
-      <p>상호명 : SHOP. | 대표자 : 홍길동</p>
-      <p>주소 : 서울특별시 | 고객센터 : 0000-0000</p>
-      <p>© 2026 SHOP. ALL RIGHTS RESERVED.</p>
-    </div>
-  </footer>
-
+/* marquee */
+const br=['STUDIO HALE','NORTHLINE','모어플레인','DRIFT 83','오브제 서울','아틀리에 곶'];
+document.getElementById('mq').innerHTML=[...br,...br,...br,...br].map(x=>`<span>${x}</span>`).join('');
+</script>
 </body>
 </html>
